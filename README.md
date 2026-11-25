@@ -1,6 +1,6 @@
 ## Form Matters--Your Wearables Know
 
-Fitness tracking typically measures whether people exercise, not how well they move. This project applies four machine learning classifiers to accelerometer data from sensors worn on the belt, forearm, upper arm, and dumbbell during supervised bicep curl sessions, comparing their ability to distinguish correct form from four specific technique errors. The random forest model achieved 99.4% accuracy across all five form categories -- a result that held for all five error classes and came with an out-of-sample error of just 0.6%. Model accuracy peaked at 27 of 52 predictors, indicating that a leaner deployment model is achievable with targeted feature selection.
+Fitness tracking typically measures whether people exercise, not how well they move. This project applies four machine learning classifiers to accelerometer data from sensors worn on the belt, forearm, upper arm, and dumbbell during supervised bicep curl sessions, comparing their ability to distinguish correct form from four specific technique errors. The random forest model achieved 99.4% accuracy across all five form categories -- a result that held for the correct form and all four error classes and came with an out-of-sample error of just 0.6%. Variable importance was concentrated in a few belt and forearm predictors, indicating that a leaner deployment model may be achievable with targeted feature selection.
 
 ## Portfolio Page
 
