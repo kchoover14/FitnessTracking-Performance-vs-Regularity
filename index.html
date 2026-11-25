@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.23">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -30,12 +30,11 @@ ul.task-list li input[type="checkbox"] {
 <script src="ml-lift-better_files/libs/clipboard/clipboard.min.js"></script>
 <script src="ml-lift-better_files/libs/quarto-html/quarto.js" type="module"></script>
 <script src="ml-lift-better_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="ml-lift-better_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="ml-lift-better_files/libs/quarto-html/popper.min.js"></script>
 <script src="ml-lift-better_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="ml-lift-better_files/libs/quarto-html/anchor.min.js"></script>
 <link href="ml-lift-better_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="ml-lift-better_files/libs/quarto-html/quarto-syntax-highlighting-076ecbd647e1f0418c5051713cd9b730.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="ml-lift-better_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="ml-lift-better_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="ml-lift-better_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="ml-lift-better_files/libs/bootstrap/bootstrap-2ff945e08977e8cdd59abf7ee4492cef.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -113,15 +112,15 @@ ul.task-list li input[type="checkbox"] {
 <section id="executive-summary" class="level2">
 <h2 class="anchored" data-anchor-id="executive-summary">Executive Summary</h2>
 <p><strong>Problem:</strong> Fitness tracking technology typically measures whether people exercise but not how well they move. Poor exercise form is a leading cause of injury, yet wearable sensors are rarely used to distinguish correct technique from specific, identifiable mistakes in real time.</p>
-<p><strong>Approach:</strong> Accelerometer data from sensors strapped to participants’ belts, forearms, arms, and dumbbells were used to classify bicep curl form across five categories: one correct technique (Class A) and four defined errors (Classes B–E), including elbow flaring, incomplete range of motion, and excessive hip involvement. Four machine learning algorithms were compared – a decision tree, a bagged decision tree, a gradient boosted random forest, and a random forest – to identify which model best separates form classes and which sensor locations contribute most to accurate classification.</p>
-<p><strong>Insights:</strong> The random forest model achieved 99.4% accuracy with an out-of-sample error of just 0.6%, substantially outperforming the decision tree (49.7%) and demonstrating the power of ensemble methods for high-dimensional sensor classification. Accuracy peaked at 27 of 52 predictors rather than the full set, suggesting the model is over-parameterized and that a leaner deployment model is achievable with domain-informed feature selection.</p>
+<p><strong>Approach:</strong> Accelerometer data from sensors strapped to participants’ belts, forearms, arms, and dumbbells were used to classify bicep curl form across five categories: one correct technique (Class A) and four defined errors (Classes B–E), including elbow flaring, incomplete range of motion, and excessive hip involvement. Four machine learning algorithms were compared – a decision tree, a bagged decision tree, a gradient boosted model, and a random forest – to identify which model best separates form classes and which sensor locations contribute most to accurate classification.</p>
+<p><strong>Insights:</strong> The random forest model achieved 99.4% accuracy with an out-of-sample error of just 0.6%, substantially outperforming the decision tree (49.7%) and demonstrating the power of ensemble methods for high-dimensional sensor classification. Variable importance was concentrated in a few belt and forearm predictors, suggesting that a leaner deployment model may be achievable with domain-informed feature selection.</p>
 <p><strong>Significance:</strong> As wearable fitness technology becomes more accessible, the ability to classify movement quality – not just movement quantity – opens the door to real-time coaching and injury prevention at scale. This project shows that a single well-tuned ensemble model can reliably distinguish between correct form and specific movement errors, which has direct application in consumer fitness devices and physical rehabilitation monitoring.</p>
 <p><strong>Key Findings</strong></p>
 <ul>
 <li>The random forest model achieved 99.4% accuracy (95% CI: 99.2–99.5%) with a Kappa of 0.992, correctly classifying all five form categories.</li>
 <li>The decision tree performed at chance (49.7% accuracy) and failed to predict Class D (half-range lifting) entirely – a failure resolved completely by the random forest.</li>
-<li>Resampling methods consistently outperformed the single decision tree: the bagged tree reached 95.8% accuracy and the gradient boosted forest reached 96.3%.</li>
-<li>Model accuracy peaked at 27 predictors and declined at the full 52, indicating potential collinearity and a clear opportunity for feature reduction.</li>
+<li>Resampling methods consistently outperformed the single decision tree: the bagged tree reached 95.8% accuracy and the gradient boosted model reached 96.3%.</li>
+<li>Random forest accuracy was stable across the number of predictors sampled at each split (mtry = 2 and 27) and fell by less than one percentage point at 52, so tuning had little effect on performance.</li>
 <li>Sensor location and predictor importance varied across models, suggesting that a minimal sensor deployment (fewer than four body locations) may be sufficient for accurate classification.</li>
 </ul>
 <div class="callout callout-style-simple callout-note no-icon">
@@ -133,7 +132,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Applied Findings</strong></p>
 <ul>
 <li>Ensemble methods – particularly random forests – are substantially more effective than single decision trees for classifying multi-class movement data from wearable sensors.</li>
-<li>A production-ready wearable form classifier could be built on approximately half the current predictor set; domain expertise in exercise physiology should guide final feature selection.</li>
+<li>Because variable importance is concentrated in a few predictors, a production-ready wearable form classifier may need far fewer than the current 52; domain expertise in exercise physiology should guide final feature selection.</li>
 <li>Collinearity analysis is a recommended next step before any model deployment to avoid falsely inflated accuracy estimates.</li>
 </ul>
 </div>
@@ -719,10 +718,10 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Figure 4. Model Error by Number of Trees – Random Forest</strong></p>
 <p><img src="outputs/rf-errorVtrees.png" class="img-fluid"></p>
 <p><strong>Interpretation:</strong> Convergence by ~200 trees means a smaller forest could be deployed in a production setting without sacrificing accuracy. Classes C and D – halfway up and halfway down – remain the hardest to distinguish, which makes biomechanical sense given their similar partial-range-of-motion profiles.</p>
-<p><strong>Figure 5</strong> plots cross-validation accuracy across the three predictor subset sizes tested during model tuning. Accuracy is identical at 2 and 27 predictors, then drops sharply at 52, indicating the model does not benefit from the full predictor set.</p>
-<p><strong>Figure 5. Model Accuracy by Number of Predictors – Random Forest</strong></p>
+<p><strong>Figure 5</strong> plots cross-validation accuracy across the three values of mtry – the number of predictors randomly sampled at each split – tested during model tuning. All 52 predictors are available to every model; mtry only controls how many are considered at each split. Accuracy is essentially identical at 2 and 27 and falls by less than one percentage point at 52.</p>
+<p><strong>Figure 5. Model Accuracy by Predictors Sampled per Split (mtry) – Random Forest</strong></p>
 <p><img src="outputs/rf-modelAccuracy.png" class="img-fluid"></p>
-<p><strong>Interpretation:</strong> The decline at 52 predictors points to collinearity in the full feature set. A formal collinearity analysis before deployment would identify which predictors are redundant and allow construction of a leaner, more interpretable model.</p>
+<p><strong>Interpretation:</strong> Model performance is insensitive to mtry across the range tested. The small decline at 52 is expected: when every predictor is considered at each split, the trees become more alike and the forest loses some of the benefit of averaging. This figure does not test predictor reduction – that question is addressed by variable importance (<strong>Figure 3</strong>) and the recommended collinearity analysis.</p>
 <hr>
 </section>
 <section id="model-comparison" class="level3">
@@ -791,10 +790,10 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Analytical Approach:</strong></p>
 <ol type="1">
 <li>Data partitioned 60/40 into training and test sets using stratified random sampling on classe.</li>
-<li>Four models trained using the caret package with 5-fold cross-validation via trainControl: decision tree (rpart), bagged decision tree (bag), gradient boosted random forest (gbm), and random forest (rf).</li>
+<li>Four models trained using the caret package with 5-fold cross-validation via trainControl: decision tree (rpart), bagged decision tree (bag), gradient boosted model (gbm), and random forest (rf).</li>
 <li>Each model evaluated on the held-out test set using confusionMatrix: overall accuracy, Kappa, and per-class sensitivity and specificity.</li>
 <li>Variable importance extracted for all models to identify top predictors.</li>
-<li>Random forest accuracy evaluated across predictor counts (2 to 52) to identify the optimal predictor subset.</li>
+<li>Random forest tuned across three mtry values (2, 27, and 52 predictors sampled per split) using cross-validation accuracy.</li>
 </ol>
 <hr>
 </section>
